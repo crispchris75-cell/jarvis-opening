@@ -272,7 +272,7 @@ function build() {
     { cls:"s-prog", core:"corner", hold: 900,
       html:`<p class="lab in">TODAY'S PROGRAM</p><h2 class="in" style="--d:.2s">${n} Field Report${P.length === 1 ? "" : "s"}</h2>
         <div class="rows${P.length <= 3 ? " big" : ""}">${P.map((m, i) => `<div class="row k${i + 1}"><span class="rn">REPORT 0${i + 1}</span><span class="nm">${e(m.ko)}</span>${topic(m)}</div>`).join("")}</div>`,
-      say:[{t:`Today, you will hear ${n.toLowerCase()} field report${P.length === 1 ? "" : "s"}.`}, ...P.map((m, i) => ({s:i + 1, t:`Report ${ord[i]}: ${about(m)}`}))] },
+      say:[{t:`Today, you will hear ${n.toLowerCase()} field report${P.length === 1 ? "" : "s"}.`}, ...P.map((m, i) => ({s:i + 1, t:`Report ${ord[i]} from ${about(m)}`}))] },
     { core:"corner", hold: 900,
       html:`<p class="m1 k1">AI does not replace teachers.</p><p class="m2 k2">AI <b>amplifies</b> teachers.</p>
         <p class="m3 k3">The future of education is in the hands of<b>teachers empowered by A.I.</b></p>`,
