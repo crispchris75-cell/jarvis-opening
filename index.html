@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OP5 AETHENA Opening</title>
+<title>OP5 JARVIS Opening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm British AI host (JARVIS-like) opening an education showcase
-   IDEA: the room's screen is AETHENA's HUD; each scene is one transmission
+   IDEA: the room's screen is JARVIS's HUD; each scene is one transmission
    PICTURE: a living arc-reactor core that pulses while the AI speaks
    COLOUR and TYPE: deep #07111D, cyan #00E5FF / #4DF3FF, white text; Orbitron labels, Montserrat titles, Noto Sans KR
    LAYOUT: full-screen 16:9 stage, HUD corners, subtitles bottom, one idea per scene */
@@ -164,20 +164,20 @@ input:focus,select:focus{outline:2px solid var(--c);outline-offset:0}
 <circle class="pulse" cx="200" cy="200" r="30" fill="#4DF3FF"/>
 </svg></div>
 <div id="frame"><span></span><span></span><span></span><span></span></div>
-<header class="hud"><span>AETHENA // <b id="hTeam">OP5</b> · BE-AI SHOWCASE</span><span><span id="hMode">AUTO</span> · VOICE <b id="hVoice">ON</b> · <span id="clock">--:--:--</span></span></header>
+<header class="hud"><span>JARVIS // <b id="hTeam">OP5</b> · BE-AI SHOWCASE</span><span><span id="hMode">AUTO</span> · VOICE <b id="hVoice">ON</b> · <span id="clock">--:--:--</span></span></header>
 <main id="stage"></main>
 <div id="sub"></div>
 <footer class="hud"><span id="dots"></span><span id="keys">Space·→ 다음 &nbsp; ← 이전 &nbsp; A 자동/수동 &nbsp; M 음성 &nbsp; S 자막 &nbsp; R 대기 모드 &nbsp; E 편집 &nbsp; F 전체화면</span></footer>
 
 <div id="start" class="overlay">
-  <p class="brand">AETHENA</p>
+  <p class="brand">JARVIS</p>
   <p class="lab" id="startSub">OP5 · BE-AI PROJECT SHOWCASE OPENING</p>
   <div class="btns"><button id="go" type="button">▶ 대기 모드 켜기 (박수로 시작)</button><button id="goNow" class="ghost" type="button">바로 시작</button><button id="openEdit" class="ghost" type="button">내용 편집 (E)</button></div>
   <p class="note">‘대기 모드 켜기’를 누르고 마이크를 허용하면 전체 화면 대기 상태가 됩니다. 그 뒤 손뼉을 <b>두 번</b> 치면 시스템이 깨어나며 오프닝이 시작됩니다. 행사장 스피커와 마이크를 미리 연결해 두세요.</p>
 </div>
 
 <div id="arm" class="overlay" hidden>
-  <p class="brand">AETHENA</p>
+  <p class="brand">JARVIS</p>
   <p class="lab">STANDBY // AWAITING COMMAND</p>
   <div class="claps"><i id="c1"></i><i id="c2"></i></div>
   <div class="armctl">
@@ -232,7 +232,7 @@ const DEF = {
   voice: "", rate: "0.95",
   clapSens: 60   /* 박수 감도 1~100 (높을수록 작은 박수도 인식) */
 };
-const KEY = "op5-aethena-cfg-v3";
+const KEY = "op5-jarvis-cfg-v3";
 const clone = o => JSON.parse(JSON.stringify(o));
 let cfg = clone(DEF);
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) cfg = Object.assign(clone(DEF), s); } catch (e) {}
@@ -258,7 +258,7 @@ function build() {
   const about = m => m.topicEn ? `${m.en}, ${m.topicEn}.` : `${m.en}.`;
   scenes = [
     { cls:"s-boot", core:"center", run: boot, hold: 600,
-      html:`<h1 class="online k1">AETHENA <b>ONLINE</b></h1><pre id="log"></pre><div class="bar"><i id="prog"></i></div>`,
+      html:`<h1 class="online k1">JARVIS <b>ONLINE</b></h1><pre id="log"></pre><div class="bar"><i id="prog"></i></div>`,
       say:[{s:1, t:"System online."}] },
     { core:"corner", hold: 700,
       html:`<p class="lab in">INCOMING TRANSMISSION</p><h1 class="in" style="--d:.2s">Good afternoon,<br>educators.</h1>
@@ -268,7 +268,7 @@ function build() {
       html:`<h2 class="op in">${e(c.team)}</h2><p class="lead in" style="--d:.2s">One Purpose. <b>Five Educators.</b></p>
         <div class="cards">${M.map((m, i) => `<div class="card k1" style="transition-delay:${i * .18}s"><span class="no">EDUCATOR 0${i + 1}</span><strong>${e(m.ko)}</strong><span class="en">${e(m.en)}</span><span class="ok">◆ IDENTITY VERIFIED</span></div>`).join("")}</div>
         <p class="lead k2" style="font-size:clamp(17px,1.6vw,26px);color:var(--dim)">Bringing AI into real English classrooms</p>`,
-      say:[{s:1, t:`I am AETHENA, the A.I. assistant to Team ${c.teamSay}. One purpose. Five educators.`},{s:2, t:"This year, they brought A.I. into real English classrooms."}] },
+      say:[{s:1, t:`I am JARVIS, the A.I. assistant to Team ${c.teamSay}. One purpose. Five educators.`},{s:2, t:"This year, they brought A.I. into real English classrooms."}] },
     { cls:"s-prog", core:"corner", hold: 900,
       html:`<p class="lab in">TODAY'S PROGRAM</p><h2 class="in" style="--d:.2s">${n} Field Report${P.length === 1 ? "" : "s"}</h2>
         <div class="rows${P.length <= 3 ? " big" : ""}">${P.map((m, i) => `<div class="row k${i + 1}"><span class="rn">REPORT 0${i + 1}</span><span class="nm">${e(m.ko)}</span>${topic(m)}</div>`).join("")}</div>`,
@@ -316,7 +316,7 @@ function say(t, tok) {
   });
 }
 async function boot(el, tok) {
-  const lines = ["AETHENA CORE v5.0 ................ BOOT", "Loading BE-AI research archive .... OK", "Verifying educators ............... 5/5", "All systems nominal."];
+  const lines = ["JARVIS CORE v5.0 ................ BOOT", "Loading BE-AI research archive .... OK", "Verifying educators ............... 5/5", "All systems nominal."];
   if (byClap) lines.unshift("Audio command: DOUBLE CLAP ....... ACCEPTED");
   const log = el.querySelector("#log"), prog = el.querySelector("#prog");
   const intro = say("Initiating.", tok);
@@ -475,7 +475,7 @@ $("form").addEventListener("submit", ev => {
 });
 $("reset").addEventListener("click", () => { cfg = clone(DEF); try { localStorage.removeItem(KEY); } catch (e) {} fillForm(); setSens(cfg.clapSens); });
 $("close").addEventListener("click", () => { closeEdit(); if (idx >= 0 && $("start").hidden) go(idx); else $("start").hidden = false; });
-$("test").addEventListener("click", () => { readForm(); muted = false; hud(); say(`Good afternoon, educators. I am AETHENA.`, run); });
+$("test").addEventListener("click", () => { readForm(); muted = false; hud(); say(`Good afternoon, educators. I am JARVIS.`, run); });
 $("openEdit").addEventListener("click", openEdit);
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { if (!$("edit").hidden) fillForm(); };
 
