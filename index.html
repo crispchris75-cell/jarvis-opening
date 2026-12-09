@@ -275,8 +275,8 @@ function build() {
       say:[{t:`Today, you will hear ${n.toLowerCase()} field report${P.length === 1 ? "" : "s"}.`}, ...P.map((m, i) => ({s:i + 1, t:`Report ${ord[i]}: ${about(m)}`}))] },
     { core:"corner", hold: 900,
       html:`<p class="m1 k1">AI does not replace teachers.</p><p class="m2 k2">AI <b>amplifies</b> teachers.</p>
-        <p class="m3 k3">The future of education is<b>teachers empowered by AI.</b></p>`,
-      say:[{s:1, t:"A.I. does not replace teachers."},{s:2, t:"It amplifies them."},{s:3, t:"The future of education is teachers, empowered by A.I."}] },
+        <p class="m3 k3">The future of education is in the hands of<b>teachers empowered by A.I.</b></p>`,
+      say:[{s:1, t:"A.I. does not replace teachers."},{s:2, t:"It amplifies them."},{s:3, t:"The future of education is in the hands of teachers empowered by A.I."}] },
     { cls:"s-handoff", core:"behind", hold: 0,
       html:`<p class="lab in">PRESENTATION MODE // ACTIVATED</p><p class="lead k1">Please welcome our first presenter</p>
         <p class="who k2">${e(m0.ko)}</p><p class="who-en k2">${e(m0.en).toUpperCase()}</p><div class="k2">${topic(m0)}</div>`,
